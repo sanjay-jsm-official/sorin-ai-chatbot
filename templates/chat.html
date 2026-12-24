@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sorin AI - Chatbot</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <button class="new-chat" onclick="newChat()">
+            ＋ New Chat
+        </button>
+
+        <p class="menu-label">Menu</p>
+
+        <div class="menu-items">
+            <a href="#">♧ Market Daily</a>
+            <a href="#">☆ My Portfolio</a>
+            <a href="#">▣ My Monitor</a>
+            <a href="#">▤ My Project</a>
+        </div>
+
+        <div class="history">
+
+            <p class="menu-label">Recent Chats</p>
+
+            <div id="chatHistory">
+                <div class="history-item">Welcome to Sorin AI</div>
+            </div>
+
+        </div>
+
+        <div class="profile">
+            <div class="avatar">S</div>
+
+            <div>
+                <strong>Guest User</strong>
+                <small>guest@example.com</small>
+            </div>
+
+            <span>⌄</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP NAVIGATION -->
+        <header class="topbar">
+
+            <div class="brand">
+                <div class="brand-icon">◎</div>
+                <h2>Sorin-AI</h2>
+            </div>
+
+            <nav>
+                <a href="#">Dashboard</a>
+                <a href="#" class="active">AI Chatbot</a>
+                <a href="#">Help</a>
+                <a href="#">Labs</a>
+            </nav>
+
+            <div class="top-actions">
+                <button class="market-btn">◎ Market Radar</button>
+                <div class="user-pill">👤 Guest</div>
+            </div>
+
+        </header>
+
+
+        <!-- CHAT AREA -->
+        <section class="chat-area" id="chatArea">
+
+            <div class="welcome-screen" id="welcomeScreen">
+
+                <div class="ai-logo">◎</div>
+
+                <h1>
+                    Hey, I'm <span>sorin.</span>
+                    How can I help you today?
+                </h1>
+
+                <p class="welcome-description">
+                    Your intelligent AI assistant. Ask anything.
+                </p>
+
+                <div class="quick-actions">
+
+                    <button onclick="usePrompt('Tell me about the latest technology trends')">
+                        ◈ Hot Topics
+                    </button>
+
+                    <button onclick="usePrompt('Show me important trends today')">
+                        ◎ 24h Trends
+                    </button>
+
+                    <button onclick="usePrompt('Explain artificial intelligence')">
+                        ↗ AI Insights
+                    </button>
+
+                    <button onclick="usePrompt('Predict future AI technology trends')">
+                        ◉ Prediction
+                    </button>
+
+                    <button onclick="usePrompt('Help me monitor my project')">
+                        ◌ Monitor
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- MESSAGES -->
+            <div class="messages" id="messages"></div>
+
+
+            <!-- CHAT INPUT -->
+            <div class="composer-wrapper">
+
+                <div class="composer">
+
+                    <button class="attach-btn" title="Attachment">
+                        ＋
+                    </button>
+
+                    <textarea
+                        id="messageInput"
+                        placeholder="Ask anything..."
+                        rows="1"
+                    ></textarea>
+
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                        Send ↑
+                    </button>
+
+                </div>
+
+                <div class="composer-footer">
+                    <span>✦ Gemini AI</span>
+                    <span>AI can make mistakes. Verify important information.</span>
+                </div>
+
+            </div>
+
+
+            <!-- AI PROVIDERS -->
+            <div class="official-bots">
+
+                <p>Powered by AI</p>
+
+                <div class="bot-icons">
+                    <span>G</span>
+                    <span>✧</span>
+                    <span>◎</span>
+                    <span>AI</span>
+                    <span>✦</span>
+                    <span>◈</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="/static/js/chat.js"></script>
+
+</body>
+</html>
