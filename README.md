@@ -126,6 +126,11 @@ Developed by Sanjay Goyal.
 
 This project is available under the MIT License.
 
+## 📸 Application Screenshots
+
+
+### Chatbot Screen
+![Resume Upload](screenshots/Sorin-AI-Chatbot.png)
 ---
 
 ⭐ If you like this project, consider giving it a star!
