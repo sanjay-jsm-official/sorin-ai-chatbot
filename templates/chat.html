@@ -29,34 +29,46 @@
             <a href="#">▤ My Project</a>
         </div>
 
+        <!-- RECENT CHAT HISTORY -->
+
         <div class="history">
 
             <p class="menu-label">Recent Chats</p>
 
             <div id="chatHistory">
-                <div class="history-item">Welcome to Sorin AI</div>
+                <div class="history-item">Loading chats...</div>
             </div>
 
         </div>
+
+        <!-- LOGGED-IN USER PROFILE -->
 
         <div class="profile">
-            <div class="avatar">S</div>
 
-            <div>
-                <strong>Guest User</strong>
-                <small>guest@example.com</small>
+            <div class="avatar" id="userAvatar">
+                {{ user.name[0] | upper }}
             </div>
 
-            <span>⌄</span>
+            <div class="profile-details">
+                <strong id="profileName">{{ user.name }}</strong>
+                <small id="profileEmail">{{ user.email }}</small>
+            </div>
+
         </div>
+
+        <button class="logout-btn" onclick="logoutUser()">
+            ⇥ Logout
+        </button>
 
     </aside>
 
 
     <!-- MAIN CONTENT -->
+
     <main class="main-content">
 
         <!-- TOP NAVIGATION -->
+
         <header class="topbar">
 
             <div class="brand">
@@ -72,14 +84,22 @@
             </nav>
 
             <div class="top-actions">
-                <button class="market-btn">◎ Market Radar</button>
-                <div class="user-pill">👤 Guest</div>
+
+                <button class="market-btn">
+                    ◎ Market Radar
+                </button>
+
+                <div class="user-pill">
+                    👤 {{ user.name }}
+                </div>
+
             </div>
 
         </header>
 
 
         <!-- CHAT AREA -->
+
         <section class="chat-area" id="chatArea">
 
             <div class="welcome-screen" id="welcomeScreen">
@@ -123,10 +143,12 @@
 
 
             <!-- MESSAGES -->
+
             <div class="messages" id="messages"></div>
 
 
             <!-- CHAT INPUT -->
+
             <div class="composer-wrapper">
 
                 <div class="composer">
@@ -156,6 +178,7 @@
 
 
             <!-- AI PROVIDERS -->
+
             <div class="official-bots">
 
                 <p>Powered by AI</p>
@@ -177,7 +200,7 @@
 
 </div>
 
-<script src="/static/js/chat.js"></script>
+<script src="/static/js/chat.js?v=2"></script>
 
 </body>
 </html>
