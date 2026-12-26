@@ -98,55 +98,66 @@ function newChat() {
 }
 
 
+function shortenTitle(title, maxLength = 15) {
+    if (title.length > maxLength) {
+        return title.substring(0, maxLength) + "...";
+    }
+
+    return title;
+}
+
 // -------------------------
 // Load Recent Chats
 // -------------------------
 
 async function loadChatHistory() {
-
     try {
-
         const conversations = await apiRequest("/conversations");
 
         chatHistory.innerHTML = "";
 
         if (conversations.length === 0) {
-
-            const empty = document.createElement("div");
-
-            empty.className = "history-item";
-            empty.textContent = "No recent chats";
-
-            chatHistory.appendChild(empty);
-
+            chatHistory.textContent = "No recent chats";
             return;
         }
 
         conversations.forEach(chat => {
-
             const item = document.createElement("div");
-
             item.className = "history-item";
-
-            item.textContent = chat.title || "New Chat";
-
             item.dataset.id = chat.id;
 
             if (chat.id === currentConversationId) {
                 item.classList.add("active");
             }
 
+            const title = document.createElement("span");
+            title.className = "chat-title";
+            title.textContent = shortenTitle(chat.title || "New Chat", 15);
+            title.title = chat.title || "New Chat";
+
+            // DELETE BUTTON
+            const deleteBtn = document.createElement("button");
+            deleteBtn.type = "button";
+            deleteBtn.className = "delete-chat-btn";
+            deleteBtn.textContent = "🗑";
+            deleteBtn.title = "Delete conversation";
+
+            deleteBtn.onclick = function(event) {
+                event.stopPropagation();
+                deleteConversation(chat.id);
+            };
+
             item.onclick = function() {
                 openConversation(chat.id);
             };
 
+            item.appendChild(title);
+            item.appendChild(deleteBtn);
             chatHistory.appendChild(item);
         });
 
     } catch (error) {
-
         console.error("History error:", error);
-
         chatHistory.textContent = "Unable to load history";
     }
 }
@@ -345,5 +356,27 @@ async function logoutUser() {
     } catch (error) {
         console.error("Logout error:", error);
         alert("Could not log out. Please try again.");
+    }
+}
+
+async function deleteConversation(id) {
+    if (isSending) return;
+
+    if (!confirm("Delete this conversation?")) return;
+
+    try {
+        await apiRequest("/conversations/" + id, {
+            method: "DELETE"
+        });
+
+        if (Number(currentConversationId) === Number(id)) {
+            newChat();
+        }
+
+        await loadChatHistory();
+
+    } catch (error) {
+        console.error("Delete error:", error);
+        alert("Unable to delete conversation.");
     }
 }
